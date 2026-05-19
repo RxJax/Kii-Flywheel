@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #03000a;
+  --color-dark-card: rgba(10, 6, 22, 0.65);
+  --color-dark-border: rgba(147, 51, 234, 0.15);
+  --color-neon-purple: #c084fc;
+  --color-neon-blue: #38bdf8;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-magenta: #f472b6;
+  --color-grid-line: rgba(147, 51, 234, 0.04);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #03000a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 51, 234, 0.6);
+}
+
+/* Animated Grid Background */
+.animated-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(147, 51, 234, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 51, 234, 0.05) 1px, transparent 1px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.animated-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, transparent 10%, #03000a 80%);
+  pointer-events: none;
+}
+
+/* Glow effects */
+.glow-purple {
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+}
+
+.glow-blue {
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+  background: rgba(12, 8, 28, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(168, 85, 247, 0.08);
+}
+
+/* Cyberpunk Scanner effect */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scanner-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), transparent);
+  animation: scan 6s linear infinite;
+}
+
+/* Rotating Dotted Border */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.spin-reverse-slow {
+  animation: spin-slow 60s linear infinite reverse;
+}
+
+/* Energy line pulse */
+@keyframes pulse-dash {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.energy-line {
+  stroke-dasharray: 8 6;
+  animation: pulse-dash 4s linear infinite;
+}
+
+.energy-line-fast {
+  stroke-dasharray: 10 4;
+  animation: pulse-dash 2s linear infinite;
+}
